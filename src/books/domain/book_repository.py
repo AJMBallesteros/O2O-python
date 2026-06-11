@@ -4,9 +4,9 @@ from src.books.domain.book import Book
 
 class BookRepository(ABC):
     @abstractmethod
-    def search_by_title(self, title: str) -> Optional[Book]:
+    async def search_by_title(self, title: str) -> Book | None:
         """Searches for a book by title"""
 
     @abstractmethod
-    def search_by_id(self, book_id: str) -> Optional[Book]:
+    async def search_by_id(self, book_id: str) -> Book | None:
         """Searches for a book by ID"""
