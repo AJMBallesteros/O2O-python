@@ -6,6 +6,7 @@ from src.books.domain.book_id import BookId
 from src.books.domain.book_repository import BookRepository
 from src.books.domain.person import Person
 
+
 class OpenLibraryRepository(BookRepository):
     def __init__(self, client: httpx.AsyncClient | None = None):
         self.client = client or httpx.AsyncClient()
@@ -17,7 +18,9 @@ class OpenLibraryRepository(BookRepository):
         try:
             search_params = {"title": title}
 
-            search_response = await self.client.get(self.search_url, params=search_params, timeout=8.0)
+            search_response = await self.client.get(
+                self.search_url, params=search_params, timeout=8.0
+            )
             search_response.raise_for_status()
             search_data = search_response.json()
 
@@ -39,15 +42,16 @@ class OpenLibraryRepository(BookRepository):
         except (httpx.HTTPError, httpx.TimeoutException):
             raise RuntimeError("The OpenLibrary API is not responding")
 
-
     async def get_book_info(self, book_id: str) -> Book:
         try:
-            response = await self.client.get(f"{self.works_url}/{book_id}.json", timeout=5.0)
+            response = await self.client.get(
+                f"{self.works_url}/{book_id}.json", timeout=5.0
+            )
             response.raise_for_status()
             data = response.json()
 
-            title = data.get('title')
-            subjects = data.get('subjects', [])
+            title = data.get("title")
+            subjects = data.get("subjects", [])
 
             author_request = []
             for auth in data.get("authors", []):
@@ -60,10 +64,7 @@ class OpenLibraryRepository(BookRepository):
             authors = [author for author in authors if author is not None]
 
             return Book(
-                book_id=BookId(book_id),
-                title=title,
-                subjects=subjects,
-                authors=authors
+                book_id=BookId(book_id), title=title, subjects=subjects, authors=authors
             )
 
         except (httpx.HTTPError, httpx.TimeoutException):
@@ -71,13 +72,15 @@ class OpenLibraryRepository(BookRepository):
 
     async def get_author_info(self, author_id: str) -> Optional[Person]:
         try:
-            response = await self.client.get(f"{self.authors_url}/{author_id}.json", timeout=5.0)
+            response = await self.client.get(
+                f"{self.authors_url}/{author_id}.json", timeout=5.0
+            )
             response.raise_for_status()
             data = response.json()
 
             return Person(
                 name=data.get("name", "Unknown"),
-                birth_date=data.get("birth_date", "Unknown")
+                birth_date=data.get("birth_date", "Unknown"),
             )
 
         except (httpx.HTTPError, httpx.TimeoutException):

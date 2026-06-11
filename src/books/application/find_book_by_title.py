@@ -1,6 +1,6 @@
-from typing import Optional
 from src.books.domain.book_repository import BookRepository
 from src.books.domain.book import Book
+
 
 class FindBookByTitle:
     def __init__(self, book_repository: BookRepository):

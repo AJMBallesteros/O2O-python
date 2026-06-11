@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
-from typing import Optional
 from src.books.domain.book import Book
+
 
 class BookRepository(ABC):
     @abstractmethod
