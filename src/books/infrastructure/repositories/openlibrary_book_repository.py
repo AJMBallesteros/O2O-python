@@ -10,9 +10,9 @@ from src.books.domain.person import Person
 
 
 class OpenLibraryRepository(BookRepository):
-    def __init__(self, client: httpx.AsyncClient | None = None):
+    def __init__(self, client: httpx.AsyncClient | None = None, cache: Cache | None = None):
         self.client = client or httpx.AsyncClient()
-        self.cache = Cache("./cache")
+        self.cache = cache if cache is not None else Cache("./.cache")
         self.search_url = "https://openlibrary.org/search.json"
         self.works_url = "https://openlibrary.org/works"
         self.authors_url = "https://openlibrary.org/authors"
