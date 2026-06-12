@@ -6,7 +6,7 @@ class FindBookById:
     def __init__(self, book_repository: BookRepository):
         self.book_repository = book_repository
 
-    async def execute(self, book_id: str) -> Book | None:
+    async def execute(self, book_id: str | None) -> Book | None:
         if not book_id or not book_id.strip():
             raise ValueError("Book Id cannot be empty.")
 
