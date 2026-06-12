@@ -6,7 +6,7 @@ class FindBookByTitle:
     def __init__(self, book_repository: BookRepository):
         self.book_repository = book_repository
 
-    async def execute(self, title: str) -> Book | None:
+    async def execute(self, title: str | None) -> Book | None:
         if not title or not title.strip():
             raise ValueError("Search title cannot be empty.")
 
