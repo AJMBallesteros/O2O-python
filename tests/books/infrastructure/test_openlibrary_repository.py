@@ -119,3 +119,38 @@ async def test_should_raise_runtime_error_when_api_returns_500_status_on_search_
         await repo.search_by_title("CualquierLibro")
 
     assert str(exc_info.value) == "The OpenLibrary API is not responding"
+
+
+@pytest.mark.asyncio
+async def test_should_rely_strictly_on_mocked_client_and_never_reach_real_api(
+    mock_client, memory_cache
+):
+    fictional_title = "El Libro Secreto que Nadie Ha Escrito Nunca 999"
+
+    mock_book_response = MagicMock(spec=httpx.Response)
+    mock_book_response.status_code = 200
+    mock_book_response.json.return_value = {
+        "title": fictional_title,
+        "subjects": ["Test"],
+        "authors": [{"author": {"key": "/authors/OL123A"}}],
+    }
+
+    mock_author_response = MagicMock(spec=httpx.Response)
+    mock_author_response.status_code = 200
+    mock_author_response.json.return_value = {
+        "name": "Autor Ficticio",
+        "birth_date": "2026",
+    }
+
+    mock_client.get.side_effect = [mock_book_response, mock_author_response]
+
+    repo = OpenLibraryRepository(client=mock_client, cache=memory_cache)
+
+    result = await repo.search_by_id("OL999W")
+
+    assert result is not None
+    assert result.title == fictional_title
+
+    assert mock_client.get.call_count == 2
+    args, _ = mock_client.get.call_args
+    assert "openlibrary.org" in args[0]
