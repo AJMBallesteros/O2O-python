@@ -16,7 +16,7 @@ find_book_by_id_use_case = FindBookById(openlibrary_repository)
 @router.get(
     "/search/title",
     response_model=BookResponse,
-    summary="Search books by title with pagination",
+    summary="Search a book by title",
 )
 async def search_book_by_title(title: str):
     try:
