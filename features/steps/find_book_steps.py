@@ -17,12 +17,7 @@ def run_async(coro):
 def step_given_book_exists(context, book_id, title):
     context.mock_repository = MagicMock(spec=BookRepository)
 
-    fake_book = Book(
-        book_id=BookId(book_id),
-        title=title,
-        subjects=["DDD"],
-        authors=[]
-    )
+    fake_book = Book(book_id=BookId(book_id), title=title, subjects=["DDD"], authors=[])
     context.mock_repository.search_by_id.return_value = fake_book
 
 
@@ -33,7 +28,7 @@ def step_when_searching_book(context, book_id):
     context.result = run_async(use_case.execute(book_id))
 
 
-@then('the system should return the book successfully')
+@then("the system should return the book successfully")
 def step_then_book_should_be_found(context):
     assert context.result is not None
 

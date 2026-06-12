@@ -4,7 +4,9 @@ from unittest.mock import MagicMock
 import asyncio
 import httpx
 
-from src.books.infrastructure.repositories.openlibrary_book_repository import OpenLibraryRepository
+from src.books.infrastructure.repositories.openlibrary_book_repository import (
+    OpenLibraryRepository,
+)
 from src.books.application.find_book_by_id import FindBookById
 
 
@@ -19,7 +21,7 @@ def run_async(coro):
     return asyncio.run(coro)
 
 
-@given('the OpenLibrary API is down and not responding')
+@given("the OpenLibrary API is down and not responding")
 def step_given_openlibrary_api_is_down(context: BehaveContext):
     context.mock_client = MagicMock(spec=httpx.AsyncClient)
 
@@ -38,7 +40,7 @@ def step_when_requesting_book_during_down_time(context: BehaveContext, book_id):
         context.caught_exception = e
 
 
-@then('the system should raise a network error')
+@then("the system should raise a network error")
 def step_then_network_error_should_be_raised(context: BehaveContext):
     assert context.caught_exception is not None
     assert isinstance(context.caught_exception, (RuntimeError, httpx.ConnectError))
